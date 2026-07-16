@@ -1,0 +1,62 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Vitaj, <%= user.name %>!</h1>
+      <p>Tvoj prehľad</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-value"><%= stats.totalInvoices %></div>
+        <div class="stat-card-label">Celkom faktúr</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-value"><%= stats.paidInvoices %></div>
+        <div class="stat-card-label">Zaplatené</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-value"><%= stats.totalClients %></div>
+        <div class="stat-card-label">Klienti</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-value"><%= user.invoices_used %>/<%= user.invoices_limit %></div>
+        <div class="stat-card-label">Faktúry tento mesiac</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Posledné faktúry</h2>
+        <a href="/invoices/new" class="btn btn-sm btn-primary">Nová faktúra</a>
+      </div>
+      <div class="card-body">
+        <% if (stats.recentInvoices.length === 0) { %>
+          <div class="empty-state">
+            <p>Zatiaľ nemáš žiadne faktúry.</p>
+            <a href="/invoices/new" class="btn btn-primary">Vytvoriť prvú faktúru</a>
+          </div>
+        <% } else { %>
+          <table class="table">
+            <thead>
+              <tr><th>Číslo</th><th>Klient</th><th>Suma</th><th>Status</th><th>Dátum</th><th></th></tr>
+            </thead>
+            <tbody>
+              <% stats.recentInvoices.forEach(inv => { %>
+                <tr>
+                  <td><%= inv.invoice_number %></td>
+                  <td><%= inv.client_name %></td>
+                  <td><%= inv.total.toFixed(2) %> <%= inv.currency %></td>
+                  <td><span class="badge badge-<%= inv.status %>"><%= inv.status %></span></td>
+                  <td><%= formatDate(inv.created_at) %></td>
+                  <td><a href="/invoices/view/<%= inv.id %>" class="btn btn-sm btn-outline">Detail</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

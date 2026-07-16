@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Registrácia</h1>
+    <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <form method="POST" action="/register">
+      <div class="form-group">
+        <label for="name">Meno a priezvisko</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="Ján Novák" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="tvoj@email.sk" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Heslo</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="******" required>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Potvrdenie hesla</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="******" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Vytvoriť účet</button>
+    </form>
+    <p class="auth-link">Už máš účet? <a href="/login">Prihlás sa</a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

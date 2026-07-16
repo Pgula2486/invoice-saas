@@ -1,0 +1,93 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Klienti</h1>
+      <button type="button" class="btn btn-primary" onclick="showAddClient()">Nový klient</button>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %><div class="alert alert-success"><%= success %></div><% } %>
+    <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <div class="card" id="addClientForm" style="display:none">
+      <div class="card-header"><h2>Nový klient</h2></div>
+      <div class="card-body">
+        <form method="POST" action="/clients/create">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Meno <span style="color:red">*</span></label>
+              <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Spoločnosť</label>
+              <input type="text" id="company" name="company" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefón</label>
+              <input type="text" id="phone" name="phone" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Adresa</label>
+            <input type="text" id="address" name="address" class="form-control">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">Mesto</label>
+              <input type="text" id="city" name="city" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="zip">PSČ</label>
+              <input type="text" id="zip" name="zip" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="country">Štát</label>
+              <input type="text" id="country" name="country" class="form-control" value="Slovensko">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="vat_id">IČ DPH</label>
+            <input type="text" id="vat_id" name="vat_id" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-primary">Pridať klienta</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <% if (clients.length === 0) { %>
+          <div class="empty-state">
+            <p>Zatiaľ nemáš žiadnych klientov.</p>
+            <button class="btn btn-primary" onclick="showAddClient()">Pridať klienta</button>
+          </div>
+        <% } else { %>
+          <table class="table">
+            <thead>
+              <tr><th>Meno</th><th>Spoločnosť</th><th>Email</th><th>Akcie</th></tr>
+            </thead>
+            <tbody>
+              <% clients.forEach(c => { %>
+                <tr>
+                  <td><strong><%= c.name %></strong></td>
+                  <td><%= c.company || '-' %></td>
+                  <td><%= c.email || '-' %></td>
+                  <td class="actions">
+                    <a href="/clients/delete/<%= c.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Vymazať klienta? Všetky jeho faktúry ostanú zachované.')">Vymazať</a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

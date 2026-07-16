@@ -1,0 +1,41 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Admin panel</h1>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-card-value"><%= stats.totalUsers %></div><div class="stat-card-label">Používatelia</div></div>
+      <div class="stat-card"><div class="stat-card-value"><%= stats.paidUsers %></div><div class="stat-card-label">Platiaci</div></div>
+      <div class="stat-card"><div class="stat-card-value"><%= stats.totalInvoices %></div><div class="stat-card-label">Faktúry</div></div>
+      <div class="stat-card"><div class="stat-card-value"><%= stats.totalClients %></div><div class="stat-card-label">Klienti</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Používatelia</h2></div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr><th>Meno</th><th>Email</th><th>Plán</th><th>Faktúry</th><th>Dátum registrácie</th><th>Akcie</th></tr>
+          </thead>
+          <tbody>
+            <% users.forEach(u => { %>
+              <tr>
+                <td><%= u.name %></td>
+                <td><%= u.email %></td>
+                <td><span class="badge badge-<%= u.subscription_tier === 'free' ? 'draft' : 'paid' %>"><%= u.subscription_tier %></span></td>
+                <td><%= u.invoices_used %>/<%= u.invoices_limit %></td>
+                <td><%= formatDate(u.created_at) %></td>
+                <td><a href="/admin/user/delete/<%= u.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Vymazať tohto používateľa?')">Vymazať</a></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

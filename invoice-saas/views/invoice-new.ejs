@@ -1,0 +1,86 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Nová faktúra</h1>
+      <a href="/invoices" class="btn btn-outline">Späť</a>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <div class="card">
+      <div class="card-body">
+        <form method="POST" action="/invoices/create" id="invoiceForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="client_id">Klient</label>
+              <select id="client_id" name="client_id" class="form-control" required>
+                <option value="">-- Vyber klienta --</option>
+                <% clients.forEach(c => { %>
+                  <option value="<%= c.id %>"><%= c.name %><%= c.company ? ' - ' + c.company : '' %></option>
+                <% }) %>
+              </select>
+              <small><a href="/clients" target="_blank">+ Pridať nového klienta</a></small>
+            </div>
+            <div class="form-group">
+              <label for="currency">Mena</label>
+              <select id="currency" name="currency" class="form-control">
+                <option value="EUR">EUR (€)</option>
+                <option value="USD">USD ($)</option>
+                <option value="CZK">CZK (Kč)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="issue_date">Dátum vystavenia</label>
+              <input type="date" id="issue_date" name="issue_date" class="form-control" value="<%= issueDate %>" required>
+            </div>
+            <div class="form-group">
+              <label for="due_date">Dátum splatnosti</label>
+              <input type="date" id="due_date" name="due_date" class="form-control" value="<%= dueDate %>" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Položky faktúry</label>
+            <div id="itemsContainer">
+              <div class="invoice-item" data-index="0">
+                <input type="text" name="item_name_0" class="form-control item-name" placeholder="Názov položky" required>
+                <input type="number" name="item_qty_0" class="form-control item-qty" placeholder="Množstvo" value="1" min="1" required>
+                <input type="number" name="item_price_0" class="form-control item-price" placeholder="Cena za jednotku" step="0.01" min="0" required>
+                <span class="item-total">0.00 €</span>
+                <button type="button" class="btn btn-sm btn-danger remove-item" style="display:none">×</button>
+              </div>
+            </div>
+            <button type="button" id="addItem" class="btn btn-sm btn-outline" style="margin-top:8px">+ Pridať položku</button>
+          </div>
+
+          <input type="hidden" name="items" id="itemsJson">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tax_rate">Daň (%)</label>
+              <input type="number" id="tax_rate" name="tax_rate" class="form-control" value="20" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+              <label for="discount">Zľava (%)</label>
+              <input type="number" id="discount" name="discount" class="form-control" value="0" step="0.01" min="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Poznámka (nepovinné)</label>
+            <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Dobrovoľný text na faktúre"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Vytvoriť faktúru</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

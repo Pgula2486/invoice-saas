@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %><%= settings.site_name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo"><%= settings.site_name %></a>
+    <div class="nav-links">
+      <a href="/">Domov</a>
+      <a href="/#pricing">Cenník</a>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout" class="btn btn-sm btn-outline">Odhlásiť</a>
+      <% } else { %>
+        <a href="/login" class="btn btn-sm btn-outline">Prihlásiť</a>
+        <a href="/register" class="btn btn-sm btn-primary">Registrovať</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

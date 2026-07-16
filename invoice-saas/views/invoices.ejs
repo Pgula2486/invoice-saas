@@ -1,0 +1,57 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Faktúry</h1>
+      <a href="/invoices/new" class="btn btn-primary">Nová faktúra</a>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %><div class="alert alert-success"><%= success %></div><% } %>
+    <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <div class="card">
+      <div class="card-body">
+        <% if (invoices.length === 0) { %>
+          <div class="empty-state">
+            <p>Zatiaľ nemáš žiadne faktúry.</p>
+            <a href="/invoices/new" class="btn btn-primary">Vytvoriť prvú faktúru</a>
+          </div>
+        <% } else { %>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Číslo</th>
+                <th>Klient</th>
+                <th>Suma</th>
+                <th>Status</th>
+                <th>Dátum</th>
+                <th>Akcie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% invoices.forEach(inv => { %>
+                <tr>
+                  <td><strong><%= inv.invoice_number %></strong></td>
+                  <td><%= inv.client_name %></td>
+                  <td><%= inv.total.toFixed(2) %> <%= inv.currency %></td>
+                  <td>
+                    <span class="badge badge-<%= inv.status %>">
+                      <%= inv.status === 'draft' ? 'Koncept' : inv.status === 'sent' ? 'Odoslaná' : inv.status === 'paid' ? 'Zaplatená' : inv.status === 'overdue' ? 'Po splatnosti' : 'Zrušená' %>
+                    </span>
+                  </td>
+                  <td><%= formatDate(inv.created_at) %></td>
+                  <td class="actions">
+                    <a href="/invoices/view/<%= inv.id %>" class="btn btn-sm btn-outline">Detail</a>
+                    <a href="/invoices/pdf/<%= inv.id %>" class="btn btn-sm btn-outline">PDF</a>
+                    <a href="/invoices/delete/<%= inv.id %>" class="btn btn-sm btn-danger" onclick="return confirm('Vymazať faktúru?')">Vymazať</a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

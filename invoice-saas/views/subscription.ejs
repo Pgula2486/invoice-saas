@@ -1,0 +1,45 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Predplatné</h1>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %><div class="alert alert-success"><%= success %></div><% } %>
+
+    <div class="pricing-grid" style="max-width:600px;margin:0 auto">
+      <div class="pricing-card <%= user.subscription_tier === 'free' ? 'featured' : '' %>">
+        <h3>Free</h3>
+        <div class="price"><span class="amount">€0</span><span class="period">/mesiac</span></div>
+        <ul class="pricing-features">
+          <li>10 faktúr mesačne</li>
+          <li>PDF export</li>
+          <li>Správa klientov</li>
+        </ul>
+        <% if (user.subscription_tier === 'free') { %>
+          <div class="current-plan">Aktuálny plán</div>
+        <% } %>
+        <small style="display:block;text-align:center;margin-top:8px;color:#999">Použité: <%= user.invoices_used %> / <%= user.invoices_limit %></small>
+      </div>
+      <div class="pricing-card <%= user.subscription_tier !== 'free' ? 'featured' : '' %>">
+        <div class="pricing-badge">Odporúčame</div>
+        <h3>PRO</h3>
+        <div class="price"><span class="amount">€9</span><span class="period">/mesiac</span></div>
+        <ul class="pricing-features">
+          <li>Neobmedzené faktúry</li>
+          <li>PDF export</li>
+          <li>Správa klientov</li>
+          <li>Vlastná značka</li>
+          <li>Prioritná podpora</li>
+        </ul>
+        <% if (user.subscription_tier !== 'free') { %>
+          <div class="current-plan">Aktuálny plán</div>
+          <a href="/subscription/cancel" class="btn btn-outline" style="width:100%;margin-top:12px" onclick="return confirm('Naozaj chceš zrušiť predplatné?')">Zrušiť predplatné</a>
+        <% } else { %>
+          <a href="#" class="btn btn-primary" style="width:100%" onclick="alert('Pre aktiváciu PRO ťa presmerujeme na Stripe platbu. Túto funkcionalitu doplň podľa pokynov v README.')">Aktivovať PRO (€9/mesiac)</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

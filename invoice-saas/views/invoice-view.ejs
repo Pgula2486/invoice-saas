@@ -1,0 +1,88 @@
+<%- include('partials/dashboard-header') %>
+<div class="dashboard-content">
+  <div class="container">
+    <div class="page-header">
+      <h1>Faktúra <%= invoice.invoice_number %></h1>
+      <div class="header-actions">
+        <a href="/invoices" class="btn btn-outline">Späť</a>
+        <a href="/invoices/pdf/<%= invoice.id %>" class="btn btn-primary">Stiahnuť PDF</a>
+      </div>
+    </div>
+
+    <div class="invoice-status-bar">
+      <span>Status: <strong><%= invoice.status === 'draft' ? 'Koncept' : invoice.status === 'sent' ? 'Odoslaná' : invoice.status === 'paid' ? 'Zaplatená' : invoice.status === 'overdue' ? 'Po splatnosti' : 'Zrušená' %></strong></span>
+      <div class="status-actions">
+        <% if (invoice.status === 'draft') { %>
+          <a href="/invoices/status/<%= invoice.id %>/sent" class="btn btn-sm btn-primary">Označiť ako odoslaná</a>
+        <% } %>
+        <% if (invoice.status === 'sent' || invoice.status === 'overdue') { %>
+          <a href="/invoices/status/<%= invoice.id %>/paid" class="btn btn-sm btn-success">Označiť ako zaplatená</a>
+        <% } %>
+        <% if (invoice.status === 'draft' || invoice.status === 'sent') { %>
+          <a href="/invoices/status/<%= invoice.id %>/cancelled" class="btn btn-sm btn-outline">Zrušiť</a>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="invoice-detail-grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Dodávateľ</h3>
+          <p><strong><%= user.name %></strong></p>
+          <% if (user.company) { %><p><%= user.company %></p><% } %>
+          <% if (user.address) { %><p><%= user.address %><%= user.city ? ', ' + user.city : '' %></p><% } %>
+          <% if (user.zip || user.country) { %><p><%= user.zip || '' %> <%= user.country || '' %></p><% } %>
+          <% if (user.vat_id) { %><p>IČ DPH: <%= user.vat_id %></p><% } %>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Odberateľ</h3>
+          <p><strong><%= client.name %></strong></p>
+          <% if (client.company) { %><p><%= client.company %></p><% } %>
+          <% if (client.email) { %><p><%= client.email %></p><% } %>
+          <% if (client.address) { %><p><%= client.address %><%= client.city ? ', ' + client.city : '' %></p><% } %>
+          <% if (client.zip || client.country) { %><p><%= client.zip || '' %> <%= client.country || '' %></p><% } %>
+          <% if (client.vat_id) { %><p>IČ DPH: <%= client.vat_id %></p><% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr><th>Položka</th><th>Množstvo</th><th>Cena/j.</th><th>Spolu</th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td><%= item.name || item.description %></td>
+                <td><%= item.quantity %></td>
+                <td><%= item.price.toFixed(2) %> <%= invoice.currency %></td>
+                <td><strong><%= (item.quantity * item.price).toFixed(2) %> <%= invoice.currency %></strong></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <div class="invoice-totals">
+          <div class="total-row"><span>Medzisúčet</span><span><%= invoice.subtotal.toFixed(2) %> <%= invoice.currency %></span></div>
+          <% if (invoice.discount > 0) { %>
+            <div class="total-row"><span>Zľava (<%= invoice.discount %>%)</span><span>-</span></div>
+          <% } %>
+          <div class="total-row"><span>Daň (<%= invoice.tax_rate %>%)</span><span><%= invoice.tax_amount.toFixed(2) %> <%= invoice.currency %></span></div>
+          <div class="total-row total-final"><span>Celková suma</span><span><%= invoice.total.toFixed(2) %> <%= invoice.currency %></span></div>
+        </div>
+
+        <% if (invoice.notes) { %>
+          <div class="invoice-notes">
+            <h4>Poznámka:</h4>
+            <p><%= invoice.notes %></p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>
